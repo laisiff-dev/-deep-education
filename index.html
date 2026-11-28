@@ -366,6 +366,9 @@
                     <button onclick="openPrintReportModal()" class="btn btn-sm btn-outline-secondary fw-bold">
                         <i class="bi bi-printer me-1"></i>評鑑報表
                     </button>
+                    <button onclick="openDemoVideoModal()" class="btn btn-sm fw-bold text-white" style="background: linear-gradient(135deg, #6b21a8, #8b38c8); border: none;">
+                        <i class="bi bi-play-circle-fill me-1"></i>操作介紹影片
+                    </button>
                 </div>
             </div>
 
@@ -867,6 +870,37 @@
                 <div class="modal-footer py-2">
                     <button type="button" class="btn btn-sm btn-secondary fw-bold" data-bs-dismiss="modal">關閉</button>
                     <button type="button" onclick="window.print()" class="btn btn-sm btn-primary fw-bold"><i class="bi bi-printer me-1"></i>列印 / 另存 PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= 7. 系統特色與操作介紹影片彈窗 ======================= -->
+    <div class="modal fade" id="demoVideoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg overflow-hidden">
+                <div class="modal-header text-white py-2 px-3" style="background: linear-gradient(135deg, #5b1b9b, #8b38c8);">
+                    <h5 class="modal-title fs-6 fw-bold">
+                        <i class="bi bi-film me-2"></i>輔英科技大學 高教深耕智慧管考平台 — 系統特色與操作介紹影片（含語音及字幕）
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-3 bg-dark text-center">
+                    <video id="demoVideoPlayer" controls playsinline preload="metadata" class="w-100 rounded" style="max-height: 72vh; background: #000;">
+                        <source src="./輔英科大_高教深耕智慧管考平台_系統特色與操作介紹.mp4" type="video/mp4">
+                        您的瀏覽器不支援 HTML5 影片播放，請點擊下方按鈕下載 MP4 影片觀看。
+                    </video>
+                </div>
+                <div class="modal-footer py-2 d-flex justify-content-between align-items-center bg-light">
+                    <div class="d-flex gap-2">
+                        <a href="./輔英科大_高教深耕智慧管考平台_系統特色與操作介紹.mp4" download class="btn btn-sm btn-outline-primary fw-bold">
+                            <i class="bi bi-download me-1"></i>下載 MP4 影片
+                        </a>
+                        <a href="./輔英科大_高教深耕智慧管考平台_系統特色與操作介紹.srt" download class="btn btn-sm btn-outline-secondary fw-bold">
+                            <i class="bi bi-file-earmark-text me-1"></i>下載 SRT 字幕檔
+                        </a>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-secondary fw-bold" data-bs-dismiss="modal">關閉</button>
                 </div>
             </div>
         </div>
@@ -9859,6 +9893,19 @@
 
         function openReportingGuidance() {
             alert(`【深耕填報指引規範】\n1. 目標值保護：由總辦公室統一鎖定維護。\n2. 實績彈性自填：取消分子分母拆解公式，可直接填報實績數字（未到統計月份填 0 亦可儲存）。\n3. 百分比指標：請於備註欄手動說明分子、分母及統計區間。\n4. 質化減負：常態月僅需填寫 50 字微亮點！`);
+        }
+
+        function openDemoVideoModal() {
+            const modalEl = document.getElementById('demoVideoModal');
+            const videoEl = document.getElementById('demoVideoPlayer');
+            if (modalEl && !modalEl.dataset.boundPause) {
+                modalEl.addEventListener('hidden.bs.modal', () => {
+                    if (videoEl) videoEl.pause();
+                });
+                modalEl.dataset.boundPause = '1';
+            }
+            const modal = new bootstrap.Modal(modalEl);
+            modal.show();
         }
 
         // 全面渲染進入點
